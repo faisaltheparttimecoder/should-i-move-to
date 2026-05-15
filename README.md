@@ -1,8 +1,8 @@
 # Should I Move To…?
 
-**What actually changes if you move from one place to another in Ireland?**
+**Which Irish county suits your life best?**
 
-A static web app that compares costs, commute, schools, healthcare and quality of life between Irish locations — adjusted to your household, work pattern, and whether you have a car.
+A static web app that compares Ireland's 32 counties across 17 categories — cost of living, safety, healthcare, jobs, lifestyle, community, and more — adjusted to your life stage, work pattern, and priorities.
 
 ## Quick start
 
@@ -25,21 +25,19 @@ Output goes to `docs/`. Configure GitHub Pages to serve from the `docs/` folder 
 
 - **Vite + React + TypeScript** (strict mode)
 - **TailwindCSS** for styling
-- **Framer Motion** for restrained animations
-- **MapLibre GL JS** for the Ireland map (no API key needed)
 - **React Router** with hash routing for GitHub Pages compatibility
 
 ## Data
 
-All location data lives in `data/locations/` as individual JSON files. The schema is defined in `data/schema.ts`. Every metric is sourced from public Irish data (CSO, Daft.ie reports, HSE, Met Éireann, etc.) with source and last-refreshed date attached.
+County data lives in `data/counties.ts` — a single TypeScript file exporting all 32 counties grouped by province (Leinster, Munster, Connacht, Ulster). The schema is defined in `data/schema.ts` with 17 metric interfaces covering cost of living, safety, economy, healthcare, transport, environment, education, child-friendliness, housing, community, work-life balance, lifestyle, social scene, job market, networking, emotional wellbeing, and future stability.
 
-Currently covers 9 locations: Dublin D6, Dublin D15, Cork, Galway, Limerick, Waterford, Bray, Maynooth, and Drogheda. Target is 25–30 locations.
+## Features
 
-## Adding a location
-
-1. Create a JSON file in `data/locations/<slug>.json` following the schema
-2. Import it in `src/lib/locations.ts`
-3. Rebuild
+- Compare up to 4 counties side by side
+- Province-grouped county selector
+- 17 metric categories with visual bars and score indicators
+- Profile-aware comparisons (life stage, kids, work pattern, car, pets)
+- Shareable comparison URLs
 
 ## Licence
 

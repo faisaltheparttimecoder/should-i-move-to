@@ -6,7 +6,7 @@ This file gives Claude Code (and any other AI assistant working in this repo) th
 
 A static web app, hosted on **GitHub Pages**, that answers one question: **"What actually changes if I move from X to Y in Ireland?"**
 
-Not a generic cost-of-living site. Ireland-specific, depth over breadth, focused on the *delta* between two locations rather than abstract per-city stats. The killer view is a side-by-side "move from X to Y" comparison adjusted to the user's situation (family size, WFH %, car/no car, kids' ages).
+Not a generic cost-of-living site. Ireland-specific, depth over breadth, focused on the _delta_ between two locations rather than abstract per-city stats. The killer view is a side-by-side "move from X to Y" comparison adjusted to the user's situation (family size, WFH %, car/no car, kids' ages).
 
 The audience is real: tech workers leaving Dublin for Cork/Galway, returning emigrants picking a city, foreign hires for pharma/tech roles, young families weighing the commuter belt. They ask this question on r/ireland weekly and get fragmented answers. We give them one screenshot they can send to their partner on WhatsApp.
 
@@ -28,6 +28,7 @@ This is a **static site on GitHub Pages**. That shapes every technical decision:
 Pick one of these and don't drift:
 
 **Option A — Vite + React + TypeScript** (default recommendation)
+
 - Vite for fast builds and clean static output
 - React for the UI, TypeScript strict mode
 - TailwindCSS for styling (keeps the bundle small, plays nicely with the design system below)
@@ -36,6 +37,7 @@ Pick one of these and don't drift:
 - MapLibre GL JS (not Mapbox — Mapbox needs an API token; MapLibre is free and works with OSM tiles)
 
 **Option B — Astro** (if you want islands and faster initial load)
+
 - Astro with React islands for the interactive comparison view
 - Same Tailwind / MapLibre / Framer choices
 - Better Lighthouse scores out of the box; more setup friction for the dynamic comparison logic
@@ -56,7 +58,7 @@ This is a tool people use to make real-money decisions. The design has to feel *
 
 ### Layout and interaction
 
-- **The home screen is a map and a sentence.** "Compare _______ with _______ for a _______." Three taps and you're in the comparison. Don't bury the action in a hero section.
+- **The home screen is a map and a sentence.** "Compare **\_\_\_** with **\_\_\_** for a **\_\_\_**." Three taps and you're in the comparison. Don't bury the action in a hero section.
 - **The comparison view is two columns with a spine running down the middle.** Each metric is a single row across both columns with a small delta marker in the centre spine. Scrolling feels like reading a parallel-text edition of a book.
 - **The verdict bar is sticky at the top of the comparison view.** "+€1,100/month · commute +45min · hospital access worse." That bar is the screenshot. Design it to look good cropped.
 - **Numbers animate in, not the layout.** When the user tweaks their profile, the numbers count up/down smoothly while the layout stays still. No reflow.
@@ -66,6 +68,7 @@ This is a tool people use to make real-money decisions. The design has to feel *
 ### Motion
 
 Restrained. Three places motion is allowed:
+
 1. The verdict bar settling in when a comparison loads (200–300ms ease-out)
 2. Numbers counting when the profile changes (300ms, easing tied to digit change magnitude)
 3. The map transition when switching from country view to postcode view (a real zoom, not a fade)
@@ -126,6 +129,7 @@ The verdict bar is the screenshot. Optimise for that.
 ## "Your situation" filter
 
 Every number on the page should adjust to:
+
 - Household: single / couple / family
 - Kids: count and ages (drives childcare, school relevance)
 - Working pattern: in-office / hybrid / fully remote (drives commute weight)
@@ -208,6 +212,7 @@ Share links are how this grows. Every comparison must produce a stable URL.
 ## Maintenance reality
 
 Data refresh is the real ongoing cost, not code. Budget for quarterly refresh of:
+
 - Daft rent and house price reports (just after each quarter end)
 - HSE waitlist data (monthly publish)
 - CSO crime data (annual)
@@ -222,6 +227,7 @@ Plain, factual, slightly dry. Not chirpy. Not scary. The user is making a real d
 ## Things to ask before writing code
 
 If a request is ambiguous on any of these, ask:
+
 - Which location grain — country / city / postcode?
 - Which user profile — defaults or specified?
 - Is this a new data field (schema change) or a new view over existing data?

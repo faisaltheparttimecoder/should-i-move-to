@@ -1,18 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Should I Move To…?</title>
-    <script>
-      // GitHub Pages SPA fallback trick
-      // Redirects 404s to index.html with the path preserved as a hash route
-      var path = window.location.pathname;
-      var repo = ''; // set to '/repo-name' if hosted at username.github.io/repo-name
-      if (path !== repo + '/' && path !== repo + '/index.html') {
-        var hash = '#' + path.replace(repo, '');
-        window.location.replace(repo + '/' + hash + window.location.search);
-      }
-    </script>
-  </head>
-  <body></body>
+    <head>
+        <meta charset="utf-8" />
+        <title>Should I Move To…?</title>
+        <script>
+            // GitHub Pages SPA fallback trick
+            // Redirects 404s to index.html with the path preserved as a hash route
+            var path = window.location.pathname;
+            var repo = ''; // set to '/repo-name' if hosted at username.github.io/repo-name
+            if (path !== repo + '/' && path !== repo + '/index.html') {
+                var hash = '#' + path.replace(repo, '');
+                window.location.replace(repo + '/' + hash + window.location.search);
+            }
+        </script>
+    </head>
+    <body></body>
 </html>
