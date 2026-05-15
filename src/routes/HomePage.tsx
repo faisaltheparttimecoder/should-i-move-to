@@ -176,7 +176,7 @@ function HomePage() {
                     <button
                         onClick={handleCompare}
                         disabled={!canCompare}
-                        className={`w-full sm:w-auto px-8 py-3 rounded-full font-body text-sm font-semibold tracking-wide uppercase transition-all duration-300 ${
+                        className={`mx-auto block px-8 py-3 rounded-full font-body text-sm font-semibold tracking-wide uppercase transition-all duration-300 ${
                             canCompare
                                 ? 'bg-accent text-bg hover:bg-accent-dim hover:shadow-[0_0_30px_rgba(110,231,183,0.3)] cursor-pointer'
                                 : 'bg-surface text-text-muted cursor-not-allowed'
