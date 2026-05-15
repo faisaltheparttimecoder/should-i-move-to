@@ -1,8 +1,22 @@
-# Should I Move To…?
+<div align="center">
 
-**Which Irish county suits your life best?**
+# 🇮🇪 Should I Move To…?
 
-A static web app that compares Ireland's 32 counties across 17 categories — cost of living, safety, healthcare, jobs, lifestyle, community, and more — adjusted to your life stage, work pattern, and priorities.
+### _Compare · Discover · Decide_
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit_Site-6ee7b7?style=for-the-badge)](https://faisaltheparttimecoder.github.io/should-i-move-to/)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+[![Made with Love](https://img.shields.io/badge/Made_with-❤️-red?style=for-the-badge)](https://github.com/faisaltheparttimecoder)
+
+---
+
+_"Which Irish county actually suits my life best?"_
+
+A static, client-side comparison tool for Ireland's **32 counties** across **17 categories** — cost of living, safety, healthcare, jobs, lifestyle, community, and more — adjusted to your life stage, work pattern, and priorities. No backend, no accounts, no tracking.
+
+</div>
+
+---
 
 ## Quick start
 
