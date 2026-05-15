@@ -7,106 +7,100 @@ import type { MetricRow, ScoreRow } from '../lib/compare';
 import { loadProfile, encodeProfile } from '../lib/profile';
 import ProfilePanel from '../components/ProfilePanel';
 
-const LOC_COLORS = ['text-accent', 'text-purple', 'text-amber', 'text-rose-400'];
-const BAR_COLORS = ['bg-accent', 'bg-purple-dim', 'bg-amber-dim', 'bg-rose-400/60'];
+const LOC_COLORS = ['text-emerald-400', 'text-violet-400', 'text-amber-300', 'text-rose-300'];
+const DOT_COLORS = ['bg-emerald-400', 'bg-violet-400', 'bg-amber-300', 'bg-rose-300'];
+const CARD_ACCENT = [
+    'border-l-emerald-400/40',
+    'border-l-violet-400/40',
+    'border-l-amber-300/40',
+    'border-l-rose-300/40',
+];
 
-function ValueBar({
-    value,
-    maxVal,
-    colorClass,
-    isBest,
-}: {
-    value: number | null;
-    maxVal: number;
-    colorClass: string;
-    isBest: boolean;
-}) {
-    if (value === null || maxVal === 0)
-        return <div className="h-2 rounded-full bg-surface/30 w-full" />;
-    const pct = Math.max(8, (value / maxVal) * 100);
-    return (
-        <div className="h-2 rounded-full bg-surface/20 w-full overflow-hidden">
-            <div
-                className={`h-full rounded-full transition-all duration-500 ${colorClass} ${isBest ? 'opacity-100' : 'opacity-50'}`}
-                style={{ width: `${pct}%` }}
-            />
-        </div>
-    );
-}
-
-function MetricCard({
-    metric,
+/** Clean data table for a category — county columns, metric rows */
+function CategoryTable({
+    metrics,
+    scores,
     locNames,
     count,
 }: {
-    metric: MetricRow;
+    metrics: MetricRow[];
+    scores: ScoreRow[];
     locNames: string[];
     count: number;
 }) {
-    const maxRaw = Math.max(...metric.rawValues.filter((v): v is number => v !== null), 1);
-    return (
-        <div className="py-3 px-4 rounded-xl hover:bg-bg-elevated/50 transition-colors">
-            <div className="flex items-center justify-between mb-2.5">
-                <span className="text-xs font-body text-text-muted">{metric.label}</span>
-                {metric.unit && (
-                    <span className="text-[10px] text-text-muted/60 font-body">{metric.unit}</span>
-                )}
-            </div>
-            <div className="space-y-2">
-                {metric.values.map((val, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                        <span className={`text-[10px] font-body w-16 truncate ${LOC_COLORS[i]}`}>
-                            {locNames[i]}
-                        </span>
-                        <div className="flex-1 min-w-0">
-                            <ValueBar
-                                value={metric.rawValues[i]}
-                                maxVal={maxRaw}
-                                colorClass={BAR_COLORS[i]}
-                                isBest={i === metric.bestIdx}
-                            />
-                        </div>
-                        <span
-                            className={`text-sm font-body font-medium tabular-nums text-right min-w-[60px] ${i === metric.bestIdx ? LOC_COLORS[i] + ' font-semibold' : 'text-text-secondary'}`}
-                        >
-                            {val}
-                            {i === metric.bestIdx && count > 2 && (
-                                <span className="ml-1 text-[9px]">★</span>
-                            )}
-                        </span>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-}
+    const rows: { label: string; unit?: string; values: string[]; bestIdx: number }[] = [
+        ...metrics.map((m) => ({
+            label: m.label,
+            unit: m.unit,
+            values: m.values,
+            bestIdx: m.bestIdx,
+        })),
+        ...scores.map((s) => ({
+            label: s.label,
+            values: s.scores.map((v) => `${v}/${s.max}`),
+            bestIdx: s.bestIdx,
+        })),
+    ];
 
-function ScoreCard({ score, locNames }: { score: ScoreRow; locNames: string[] }) {
     return (
-        <div className="py-3 px-4 rounded-xl hover:bg-bg-elevated/50 transition-colors">
-            <span className="text-xs font-body text-text-muted mb-2.5 block">{score.label}</span>
-            <div className="space-y-2">
-                {score.scores.map((s, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                        <span className={`text-[10px] font-body w-16 truncate ${LOC_COLORS[i]}`}>
-                            {locNames[i]}
-                        </span>
-                        <div className="flex-1 flex gap-1 items-center">
-                            {Array.from({ length: score.max }, (_, dot) => (
-                                <div
-                                    key={dot}
-                                    className={`h-2.5 flex-1 rounded-sm transition-colors ${dot < s ? (i === score.bestIdx ? BAR_COLORS[i] : 'bg-surface-lighter') : 'bg-surface/20'}`}
-                                />
-                            ))}
-                        </div>
-                        <span
-                            className={`text-sm font-body font-medium tabular-nums min-w-[40px] text-right ${i === score.bestIdx ? LOC_COLORS[i] + ' font-semibold' : 'text-text-secondary'}`}
+        <div className="overflow-x-auto -mx-4 px-4 pb-2">
+            <table className="w-full min-w-[420px]">
+                <thead>
+                    <tr className="border-b border-surface/20">
+                        <th className="text-left pb-3 pr-6 w-[30%]">
+                            <span className="text-[10px] font-body text-text-muted/50 uppercase tracking-wider">
+                                Metric
+                            </span>
+                        </th>
+                        {locNames.map((name, i) => (
+                            <th key={i} className="text-right pb-3 px-2">
+                                <div className="flex items-center justify-end gap-1.5">
+                                    <span
+                                        className={`w-1.5 h-1.5 rounded-full ${DOT_COLORS[i]} inline-block`}
+                                    />
+                                    <span
+                                        className={`text-[11px] font-body font-medium ${LOC_COLORS[i]}`}
+                                    >
+                                        {name}
+                                    </span>
+                                </div>
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((row, ri) => (
+                        <tr
+                            key={ri}
+                            className={`border-b border-surface/[0.06] ${ri % 2 === 0 ? 'bg-bg-elevated/[0.15]' : ''} hover:bg-bg-elevated/30 transition-colors`}
                         >
-                            {s}/{score.max}
-                        </span>
-                    </div>
-                ))}
-            </div>
+                            <td className="py-2.5 pr-6 text-[12px] font-body text-text-secondary/90">
+                                {row.label}
+                                {row.unit && (
+                                    <span className="text-text-muted/80 ml-1 text-[10px]">
+                                        {row.unit}
+                                    </span>
+                                )}
+                            </td>
+                            {row.values.map((val, i) => (
+                                <td
+                                    key={i}
+                                    className={`py-2.5 px-2 text-right text-[13px] font-body tabular-nums whitespace-nowrap ${
+                                        i === row.bestIdx
+                                            ? `${LOC_COLORS[i]} font-semibold`
+                                            : 'text-text-secondary/70'
+                                    }`}
+                                >
+                                    {val}
+                                    {i === row.bestIdx && count > 2 && (
+                                        <span className="ml-0.5 text-[8px] opacity-50">★</span>
+                                    )}
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 }
@@ -208,8 +202,10 @@ function ComparePage() {
                     className={`grid gap-3 ${counties.length <= 2 ? 'grid-cols-2' : counties.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`}
                 >
                     {counties.map((county, i) => (
-                        <div key={county.id} className="glass-card p-4 relative overflow-hidden">
-                            <div className={`absolute top-0 left-0 w-1 h-full ${BAR_COLORS[i]}`} />
+                        <div
+                            key={county.id}
+                            className={`glass-card p-4 border-l-2 ${CARD_ACCENT[i]}`}
+                        >
                             <span className={`text-lg font-display font-semibold ${LOC_COLORS[i]}`}>
                                 {county.name}
                             </span>
@@ -286,23 +282,12 @@ function ComparePage() {
                             </div>
                         )}
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-0">
-                            {section.metrics.map((metric, i) => (
-                                <MetricCard
-                                    key={`m-${section.cat}-${i}`}
-                                    metric={metric}
-                                    locNames={locNames}
-                                    count={counties.length}
-                                />
-                            ))}
-                            {section.scores.map((score, i) => (
-                                <ScoreCard
-                                    key={`s-${section.cat}-${i}`}
-                                    score={score}
-                                    locNames={locNames}
-                                />
-                            ))}
-                        </div>
+                        <CategoryTable
+                            metrics={section.metrics}
+                            scores={section.scores}
+                            locNames={locNames}
+                            count={counties.length}
+                        />
                     </section>
                 ))}
             </div>

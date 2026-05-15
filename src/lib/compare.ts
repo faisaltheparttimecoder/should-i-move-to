@@ -48,21 +48,21 @@ export interface MultiComparisonResult {
 export const CATEGORY_META: Record<Category, { title: string; icon: string }> = {
     cost: { title: 'Cost of Living', icon: '💶' },
     safety: { title: 'Safety', icon: '🛡️' },
-    economy: { title: 'Income vs Expenses', icon: '�' },
+    economy: { title: 'Income vs Expenses', icon: '💰' },
     healthcare: { title: 'Healthcare', icon: '🏥' },
-    transport: { title: 'Transport & Mobility', icon: '�' },
-    environment: { title: 'Environment & Air Quality', icon: '�' },
+    transport: { title: 'Transport & Mobility', icon: '🚗' },
+    environment: { title: 'Environment & Air Quality', icon: '🏝️' },
     education: { title: 'Education', icon: '🎓' },
     childFriendliness: { title: 'Child-Friendliness', icon: '👨‍👩‍👧' },
     housing: { title: 'Housing', icon: '🏡' },
     community: { title: 'Community & Integration', icon: '🤝' },
     workLife: { title: 'Work-Life Balance', icon: '⚖️' },
-    lifestyle: { title: 'Lifestyle & Entertainment', icon: '�️' },
+    lifestyle: { title: 'Lifestyle & Entertainment', icon: '🎭' },
     social: { title: 'Social Scene', icon: '🎉' },
-    jobMarket: { title: 'Job Market', icon: '�' },
+    jobMarket: { title: 'Job Market', icon: '💼' },
     networking: { title: 'Networking', icon: '🔗' },
     wellbeing: { title: 'Emotional Wellbeing', icon: '🧘' },
-    future: { title: 'Future Stability', icon: '�' },
+    future: { title: 'Future Stability', icon: '🔮' },
 };
 
 export const CATEGORY_ORDER: Category[] = [
