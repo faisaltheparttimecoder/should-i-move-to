@@ -1,0 +1,88 @@
+{
+  "id": "waterford-city",
+  "name": "Waterford City",
+  "shortName": "Waterford",
+  "type": "city",
+  "county": "Waterford",
+  "lat": 52.2593,
+  "lng": -7.1101,
+  "population": 56000,
+  "tagline": "Ireland's oldest city — affordable, coastal, quiet but growing",
+  "costOfLiving": {
+    "rent": { "oneBed": 110000, "twoBed": 140000, "threeBed": 170000, "fourBed": 210000, "listingsCount": 32, "source": { "source": "Daft.ie Q1 2026", "date": "2026-03-10" } },
+    "housePrices": { "apartment": 16000000, "terrace": 19000000, "semiDetached": 24000000, "detached": 32000000, "source": { "source": "Daft.ie Q1 2026", "date": "2026-03-10" } },
+    "localPropertyTaxBand": "Band 4",
+    "childcare": { "fullTimeCreche": 80000, "afterSchool": 32000, "ecceAvailable": true, "source": { "source": "Pobal 2025", "date": "2025-12-01" } },
+    "groceryIndex": 93, "eatingOutIndex": 85, "pintPrice": 540, "coffePrice": 340, "gymMembership": 4000,
+    "utilities": { "electricity": 13000, "gas": 8500, "oil": null, "source": { "source": "CSO 2025", "date": "2025-09-01" } },
+    "motorInsurance": 62000,
+    "source": { "source": "Multiple", "date": "2026-03-10" }
+  },
+  "jobsMarket": {
+    "majorEmployers": ["Bausch + Lomb", "Genzyme", "UPMC", "SETU"],
+    "sectors": ["pharma", "medtech", "education", "crystal/craft"],
+    "jobOpeningsEstimate": 1200,
+    "averageSalary": 4200000,
+    "unemploymentRate": 5.8,
+    "coworkingSpaces": 2,
+    "techMeetups": false,
+    "source": { "source": "CSO / IDA 2025", "date": "2025-12-01" }
+  },
+  "work": {
+    "averageCommute": 15,
+    "publicTransportCommute": 22,
+    "wfhViability": { "fibreAvailable": true, "commuteToNearestCity": 0 },
+    "source": { "source": "CSO Census 2022", "date": "2025-06-01" }
+  },
+  "healthcare": {
+    "nearestAcuteHospital": "University Hospital Waterford",
+    "hospitalDistance": 3, "waitlistWeeks": 18, "gpAvailability": "moderate",
+    "privateHospitalAccess": false, "pharmacyCount": 12, "dentalAccess": "moderate", "mentalHealthServices": false,
+    "source": { "source": "HSE Feb 2026", "date": "2026-02-28" }
+  },
+  "education": {
+    "primarySchools": { "total": 18, "educateTogether": 1, "catholic": 12, "gaelscoil": 2, "feePaying": 1 },
+    "oversubscriptionRate": 6, "secondarySchoolCount": 8, "nearestThirdLevel": "SETU Waterford", "internationalSchool": false,
+    "source": { "source": "Dept of Education 2025", "date": "2025-08-01" }
+  },
+  "familyAndKids": {
+    "playgrounds": 10, "swimmingPools": 2, "sportClubs": 18, "scoutGroups": 4, "cinemas": 1,
+    "bowlingAlleys": 1, "indoorPlayCentres": 2, "libraries": 3, "parentAndToddlerGroups": 6,
+    "summerCamps": true, "familyFriendlinessScore": 7,
+    "source": { "source": "Local audit 2025", "date": "2025-10-01" }
+  },
+  "lifestyle": {
+    "restaurants": 55, "cafes": 25, "pubs": 40, "nightclubs": 2, "theatres": 2, "cinemas": 1,
+    "museums": 4, "gyms": 6, "yogaStudios": 3, "parkrunLocations": 1, "farmersMarkets": 1, "shoppingCentres": 1,
+    "nightlifeScore": 4, "diningScore": 5, "culturalScore": 5,
+    "source": { "source": "OSM / local data 2025", "date": "2025-11-01" }
+  },
+  "outdoors": {
+    "parks": 6, "beaches": 5, "hikingTrails": 6, "golfCourses": 3, "waterSports": true,
+    "cyclingInfrastructure": "moderate", "dogParks": 2, "greenSpaceScore": 6,
+    "source": { "source": "OSM 2025", "date": "2025-11-01" }
+  },
+  "qualityOfLife": {
+    "crimeRatePer1000": 42, "gardaDivision": "Waterford", "congestionIndex": 65,
+    "safetyScore": 6, "communityFeeling": "strong", "diversityIndex": 5,
+    "annualRainfallMm": 1000, "avgSunshineHours": 1450, "avgWinterTempC": 5, "avgSummerTempC": 17,
+    "airQuality": "good", "noiseLevel": "quiet",
+    "source": { "source": "CSO / Met Éireann", "date": "2025-12-01" }
+  },
+  "transport": {
+    "busRoutes": 8, "trainStation": true, "luasTram": false, "dart": false,
+    "busFrequency": "every 30+ min", "taxiAvailability": "moderate",
+    "cyclingScore": 3, "walkabilityScore": 6, "parkingDifficulty": "easy",
+    "trainToDublin": 140, "busToDublin": 170, "nearestAirport": "Waterford Airport", "airportDistance": 9,
+    "source": { "source": "NTA / TII 2025", "date": "2025-11-01" }
+  },
+  "connectivity": {
+    "broadband": { "fibre": true, "topSpeedMbps": 500 },
+    "mobileSignal": "good", "fiveGAvailable": false, "publicWifi": false,
+    "source": { "source": "NBP 2025", "date": "2025-11-01" }
+  },
+  "petFriendly": {
+    "vetClinics": 4, "dogParks": 2, "petShops": 3, "dogFriendlyPubs": 10, "groomers": 2, "score": 5,
+    "source": { "source": "Local audit 2025", "date": "2025-10-01" }
+  }
+}

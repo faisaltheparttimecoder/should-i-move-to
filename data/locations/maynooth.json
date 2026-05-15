@@ -1,0 +1,88 @@
+{
+  "id": "maynooth",
+  "name": "Maynooth",
+  "shortName": "Maynooth",
+  "type": "town",
+  "county": "Kildare",
+  "lat": 53.3815,
+  "lng": -6.5935,
+  "population": 16000,
+  "tagline": "University town on the train line — green, young, and well connected",
+  "costOfLiving": {
+    "rent": { "oneBed": 155000, "twoBed": 200000, "threeBed": 240000, "fourBed": 300000, "listingsCount": 18, "source": { "source": "Daft.ie Q1 2026", "date": "2026-03-10" } },
+    "housePrices": { "apartment": 25000000, "terrace": 32000000, "semiDetached": 40000000, "detached": 55000000, "source": { "source": "Daft.ie Q1 2026", "date": "2026-03-10" } },
+    "localPropertyTaxBand": "Band 8",
+    "childcare": { "fullTimeCreche": 110000, "afterSchool": 42000, "ecceAvailable": true, "source": { "source": "Pobal 2025", "date": "2025-12-01" } },
+    "groceryIndex": 100, "eatingOutIndex": 95, "pintPrice": 620, "coffePrice": 370, "gymMembership": 4500,
+    "utilities": { "electricity": 14000, "gas": 9000, "oil": null, "source": { "source": "CSO 2025", "date": "2025-09-01" } },
+    "motorInsurance": 72000,
+    "source": { "source": "Multiple", "date": "2026-03-10" }
+  },
+  "jobsMarket": {
+    "majorEmployers": ["Maynooth University", "Intel (Leixlip)", "Hewlett Packard Enterprise"],
+    "sectors": ["university", "tech (Leixlip corridor)", "education"],
+    "jobOpeningsEstimate": 800,
+    "averageSalary": 4800000,
+    "unemploymentRate": 4.0,
+    "coworkingSpaces": 1,
+    "techMeetups": false,
+    "source": { "source": "CSO / IDA 2025", "date": "2025-12-01" }
+  },
+  "work": {
+    "averageCommute": 50,
+    "publicTransportCommute": 55,
+    "wfhViability": { "fibreAvailable": true, "commuteToNearestCity": 35 },
+    "source": { "source": "CSO Census 2022", "date": "2025-06-01" }
+  },
+  "healthcare": {
+    "nearestAcuteHospital": "Connolly Hospital Blanchardstown",
+    "hospitalDistance": 22, "waitlistWeeks": 10, "gpAvailability": "moderate",
+    "privateHospitalAccess": false, "pharmacyCount": 4, "dentalAccess": "moderate", "mentalHealthServices": false,
+    "source": { "source": "HSE Feb 2026", "date": "2026-02-28" }
+  },
+  "education": {
+    "primarySchools": { "total": 6, "educateTogether": 1, "catholic": 3, "gaelscoil": 1, "feePaying": 0 },
+    "oversubscriptionRate": 15, "secondarySchoolCount": 3, "nearestThirdLevel": "Maynooth University", "internationalSchool": false,
+    "source": { "source": "Dept of Education 2025", "date": "2025-08-01" }
+  },
+  "familyAndKids": {
+    "playgrounds": 5, "swimmingPools": 1, "sportClubs": 10, "scoutGroups": 2, "cinemas": 0,
+    "bowlingAlleys": 0, "indoorPlayCentres": 1, "libraries": 2, "parentAndToddlerGroups": 4,
+    "summerCamps": true, "familyFriendlinessScore": 7,
+    "source": { "source": "Local audit 2025", "date": "2025-10-01" }
+  },
+  "lifestyle": {
+    "restaurants": 22, "cafes": 12, "pubs": 12, "nightclubs": 0, "theatres": 0, "cinemas": 0,
+    "museums": 1, "gyms": 3, "yogaStudios": 2, "parkrunLocations": 1, "farmersMarkets": 1, "shoppingCentres": 1,
+    "nightlifeScore": 3, "diningScore": 4, "culturalScore": 3,
+    "source": { "source": "OSM / local data 2025", "date": "2025-11-01" }
+  },
+  "outdoors": {
+    "parks": 4, "beaches": 0, "hikingTrails": 3, "golfCourses": 2, "waterSports": false,
+    "cyclingInfrastructure": "moderate", "dogParks": 2, "greenSpaceScore": 7,
+    "source": { "source": "OSM 2025", "date": "2025-11-01" }
+  },
+  "qualityOfLife": {
+    "crimeRatePer1000": 22, "gardaDivision": "Kildare", "congestionIndex": 95,
+    "safetyScore": 9, "communityFeeling": "strong", "diversityIndex": 6,
+    "annualRainfallMm": 800, "avgSunshineHours": 1470, "avgWinterTempC": 4, "avgSummerTempC": 18,
+    "airQuality": "excellent", "noiseLevel": "quiet",
+    "source": { "source": "CSO / Met Éireann", "date": "2025-12-01" }
+  },
+  "transport": {
+    "busRoutes": 4, "trainStation": true, "luasTram": false, "dart": false,
+    "busFrequency": "every 30+ min", "taxiAvailability": "moderate",
+    "cyclingScore": 5, "walkabilityScore": 7, "parkingDifficulty": "easy",
+    "trainToDublin": 30, "busToDublin": 50, "nearestAirport": "Dublin Airport", "airportDistance": 38,
+    "source": { "source": "NTA / TII 2025", "date": "2025-11-01" }
+  },
+  "connectivity": {
+    "broadband": { "fibre": true, "topSpeedMbps": 1000 },
+    "mobileSignal": "good", "fiveGAvailable": false, "publicWifi": true,
+    "source": { "source": "NBP 2025", "date": "2025-11-01" }
+  },
+  "petFriendly": {
+    "vetClinics": 2, "dogParks": 2, "petShops": 1, "dogFriendlyPubs": 6, "groomers": 1, "score": 6,
+    "source": { "source": "Local audit 2025", "date": "2025-10-01" }
+  }
+}

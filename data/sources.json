@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "id": "cso",
+      "name": "Central Statistics Office",
+      "url": "https://www.cso.ie",
+      "datasets": ["population", "income", "crime", "transport", "household"]
+    },
+    {
+      "id": "daft",
+      "name": "Daft.ie Quarterly Reports",
+      "url": "https://www.daft.ie/report",
+      "datasets": ["rent", "housePrices"]
+    },
+    {
+      "id": "hse",
+      "name": "HSE National Waiting List Data",
+      "url": "https://www.hse.ie",
+      "datasets": ["hospitalWaitlist"]
+    },
+    {
+      "id": "doe",
+      "name": "Department of Education",
+      "url": "https://www.gov.ie/en/organisation/department-of-education",
+      "datasets": ["schools", "enrolment"]
+    },
+    {
+      "id": "met-eireann",
+      "name": "Met Éireann",
+      "url": "https://www.met.ie",
+      "datasets": ["rainfall", "sunshine", "temperature"]
+    },
+    {
+      "id": "nbp",
+      "name": "National Broadband Plan",
+      "url": "https://broadband.gov.ie",
+      "datasets": ["fibreCoverage", "broadbandSpeed"]
+    },
+    {
+      "id": "tii",
+      "name": "Transport Infrastructure Ireland",
+      "url": "https://www.tii.ie",
+      "datasets": ["trafficCounts", "congestion"]
+    }
+  ],
+  "lastFullRefresh": "2026-03-15"
+}
